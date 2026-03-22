@@ -1,0 +1,21 @@
+name = "tandaks-catering-bot"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".vercel/output/static"
+
+[vars]
+NEXT_PUBLIC_APP_URL = "https://tandaks-catering-bot.pages.dev"
+
+# Set secrets via: wrangler secret put <SECRET_NAME>
+# Required secrets:
+#   TWILIO_ACCOUNT_SID
+#   TWILIO_AUTH_TOKEN
+#   TWILIO_WHATSAPP_NUMBER
+#   ANTHROPIC_API_KEY
+#   SUPABASE_URL
+#   SUPABASE_SERVICE_ROLE_KEY
+#   ADMIN_WHATSAPP_NUMBERS
+#   NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+[[triggers]]
+crons = ["0 * * * *"]
