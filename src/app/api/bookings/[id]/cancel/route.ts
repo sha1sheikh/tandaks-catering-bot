@@ -16,8 +16,10 @@ function isAuthorized(request: Request): boolean {
 
 export async function POST(
   request: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ): Promise<Response> {
+  const { id } = await params;
+
   if (!isAuthorized(request)) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
@@ -31,7 +33,7 @@ export async function POST(
   const { data: booking, error: fetchError } = await supabase
     .from('bookings')
     .select(`*, customers (name, phone_number)`)
-    .eq('id', params.id)
+    .eq('id', id)
     .single();
 
   if (fetchError || !booking) {
@@ -50,7 +52,7 @@ export async function POST(
       cancellation_reason: reason,
       cancelled_at: new Date().toISOString(),
     })
-    .eq('id', params.id);
+    .eq('id', id);
 
   if (updateError) {
     return Response.json({ error: updateError.message }, { status: 500 });
