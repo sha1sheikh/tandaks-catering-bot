@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npx @cloudflare/next-on-pages",
+    "build": "next build",
     "build:next": "next build",
     "start": "next start",
     "deploy": "npm run build && wrangler pages deploy .vercel/output/static",
