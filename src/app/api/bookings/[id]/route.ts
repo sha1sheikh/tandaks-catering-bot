@@ -14,8 +14,10 @@ function isAuthorized(request: Request): boolean {
 
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ): Promise<Response> {
+  const { id } = await params;
+
   if (!isAuthorized(request)) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
@@ -24,7 +26,7 @@ export async function GET(
   const { data, error } = await supabase
     .from('bookings')
     .select(`*, customers (name, phone_number, email), booking_events (*)`)
-    .eq('id', params.id)
+    .eq('id', id)
     .single();
 
   if (error) return Response.json({ error: 'Booking not found' }, { status: 404 });
@@ -33,8 +35,10 @@ export async function GET(
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ): Promise<Response> {
+  const { id } = await params;
+
   if (!isAuthorized(request)) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
@@ -55,7 +59,7 @@ export async function PATCH(
   const { data, error } = await supabase
     .from('bookings')
     .update(updates)
-    .eq('id', params.id)
+    .eq('id', id)
     .select()
     .single();
 
