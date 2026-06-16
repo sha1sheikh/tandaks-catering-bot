@@ -85,7 +85,7 @@ async function processWebhook(request: Request): Promise<void> {
     const phone = normalizePhone(rawFrom);
 
     // ── 4. Expire old conversations ─────────────────────────────────────────
-    void supabase.rpc('expire_conversations').catch(() => {});
+    await supabase.rpc('expire_conversations').then(() => {}, () => {});
 
     // ── 5. Load or create conversation ─────────────────────────────────────
     const conversation = await getOrCreateConversation(supabase, phone);
